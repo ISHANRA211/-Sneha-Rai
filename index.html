@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floræ — Aesthetic Flower Art</title>
+    <style>
+        :root {
+            --bg-color: #faf7f2;
+            --text-color: #2c2523;
+            --accent-color: #bc987e;
+            --card-bg: #ffffff;
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 10%;
+            position: absolute;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-style: italic;
+            letter-spacing: 2px;
+            font-weight: 400;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            margin-left: 2rem;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding: 0 1rem;
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #70635f;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Decorative Background Flower (CSS Only Artwork) */
+        .flower-bg {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            opacity: 0.15;
+            z-index: 1;
+            pointer-events: none;
+            animation: rotate 20s linear infinite;
+        }
+
+        .petal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 80px;
+            height: 150px;
+            background: var(--accent-color);
+            border-radius: 50% 50% 0 0;
+            transform-origin: bottom center;
+        }
+        /* Spreading the petals into a geometric flower shape */
+        .petal:nth-child(1) { transform: translate(-50%, -100%) rotate(0deg); }
+        .petal:nth-child(2) { transform: translate(-50%, -100%) rotate(45deg); }
+        .petal:nth-child(3) { transform: translate(-50%, -100%) rotate(90deg); }
+        .petal:nth-child(4) { transform: translate(-50%, -100%) rotate(135deg); }
+        .petal:nth-child(5) { transform: translate(-50%, -100%) rotate(180deg); }
+        .petal:nth-child(6) { transform: translate(-50%, -100%) rotate(225deg); }
+        .petal:nth-child(7) { transform: translate(-50%, -100%) rotate(270deg); }
+        .petal:nth-child(8) { transform: translate(-50%, -100%) rotate(315deg); }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 5rem 10%;
+            background-color: #fff;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            font-weight: 400;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+        }
+
+        .art-card {
+            background: var(--bg-color);
+            padding: 1.5rem;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            transition: transform 0.3s ease;
+        }
+
+        .art-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Conceptual placeholder vectors for botanical line art style */
+        .art-frame {
+            width: 100%;
+            height: 350px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            border: 1px solid #eae5dd;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Abstract Botanical SVG Placeholders for beautiful aesthetics without external images */
+        .art-frame svg {
+            width: 70%;
+            height: 70%;
+            fill: none;
+            stroke: #5a4f4c;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+        }
+
+        .art-info h3 {
+            font-family: var(--font-serif);
+            font-weight: 400;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .art-info p {
+            font-size: 0.85rem;
+            color: #8c7e7a;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 10%;
+            text-align: center;
+            background-color: var(--bg-color);
+            font-size: 0.9rem;
+            color: #8c7e7a;
+            border-top: 1px solid #eae5dd;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 768px) {
+            header { padding: 1.5rem 5%; }
+            .gallery { padding: 4rem 5%; }
+            nav { display: none; } /* Kept simple for one page code snippet */
+        }
+    </style>
+    <!-- Google Fonts for Editorial Aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="logo">floræ.</div>
+        <nav>
+            <a href="#gallery">Gallery</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section featuring a CSS generated abstract flower background -->
+        <section class="hero">
+            <div class="flower-bg">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+            </div>
+            <div class="hero-content">
+                <p>Curated Botanical Minimalisms</p>
+                <h1>Poetry written in petals & lines.</h1>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="gallery" id="gallery">
+            <h2 class="section-title">The Collection</h2>
+            <div class="grid">
+                
+                <!-- Card 1 -->
+                <div class="art-card">
+                    <div class="art-frame">
+                        <!-- Abstract Minimal Rose SVG -->
+                        <svg viewBox="0 0 100 100">
+                            <path d="M50,80 C50,80 40,60 40,45 C40,30 50,20 50,20 C50,20 60,30 60,45 C60,60 50,80 50,80 Z" />
+                            <path d="M50,40 C45,35 35,35 35,45 C35,55 50,65 50,65" />
+                            <path d="M50,40 C55,35 65,35 65,45 C65,55 50,65 50,65" />
+                            <path d="M50,65 L50,90" stroke-width="1"/>
+                        </svg>
+                    </div>
+                    <div class="art-info">
+                        <h3>01. Whisper of Rose</h3>
+                        <p>Line Art / Digital Ink</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="art-card">
+                    <div class="art-frame">
+                        <!-- Abstract Wildflower SVG -->
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="45" r="5" fill="#5a4f4c"/>
+                            <path d="M50,40 C50,20 40,25 50,45 Z" />
+                            <path d="M55,45 C75,45 70,35 50,45 Z" />
+                            <path d="M50,50 C50,70 60,65 50,45 Z" />
+                            <path d="M45,45 C25,45 30,55 50,45 Z" />
+                            <path d="M50,45 L40,85" stroke-width="1"/>
+                            <path d="M43,65 C35,65 38,60 43,65" />
+                        </svg>
+                    </div>
+                    <div class="art-info">
+                        <h3>02. Solitary Bloom</h3>
+                        <p>Minimalism / Geometry</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="art-card">
+                    <div class="art-frame">
+                        <!-- Abstract Tulip SVG -->
+                        <svg viewBox="0 0 100 100">
+                            <path d="M35,35 C35,55 50,65 50,65 C50,65 65,55 65,35 C65,35 50,45 50,35 C50,45 35,35 35,35 Z" />
+                            <path d="M50,65 L50,90" stroke-width="1"/>
+                            <path d="M50,75 C60,70 65,60 60,55" />
+                        </svg>
+                    </div>
+                    <div class="art-info">
+                        <h3>03. Velvet Tulip</h3>
+                        <p>Monochrome / Fine Line</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer id="about">
+        <p>&copy; 2026 Floræ Studio. Designed to celebrate nature's organic architecture.</p>
+    </footer>
+
+</body>
+</html>
